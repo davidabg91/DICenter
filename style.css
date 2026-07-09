@@ -886,7 +886,10 @@ h1, h2, h3, h4, .logo { font-family: 'Sora', sans-serif; letter-spacing: -0.02em
 
 /* Availability Calendar */
 .calendar-card {
-    padding: 5rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 3.5rem;
     background: white;
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-float);
@@ -963,7 +966,10 @@ h1, h2, h3, h4, .logo { font-family: 'Sora', sans-serif; letter-spacing: -0.02em
 
 /* Host Section */
 .host-card-new {
-    padding: 4rem;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 3.5rem;
     background: white;
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-float);
@@ -971,7 +977,7 @@ h1, h2, h3, h4, .logo { font-family: 'Sora', sans-serif; letter-spacing: -0.02em
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3rem;
+    gap: 2.5rem;
     margin-bottom: var(--section-gap);
 }
 
@@ -1871,8 +1877,9 @@ textarea:focus, .form-input-modern:focus { outline: none; border-color: var(--ac
     backdrop-filter: blur(30px);
     border-radius: var(--radius-lg);
     border: 1px solid var(--card-border);
-    padding: 6rem;
-    margin: 4rem 0 10rem;
+    padding: 4rem 3.5rem;
+    max-width: 800px;
+    margin: 4rem auto 10rem;
     box-shadow: var(--shadow-xl);
     position: relative;
     overflow: hidden;
