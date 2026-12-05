@@ -1,0 +1,32 @@
+name: Update availability
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-availability
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Airbnb calendars
+        run: python3 .github/scripts/update_availability.py
+      - name: Commit if the reserved dates changed
+        run: |
+          if git diff --quiet -- availability.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add availability.json
+          git commit -m "Update availability"
+          git push

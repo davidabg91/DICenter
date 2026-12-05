@@ -77,6 +77,7 @@ const TRANSLATIONS = {
         "calendar-res": "Заето",
         "calendar-today": "Днес",
         "calendar-loader": "Зареждане на календар...",
+        "calendar-error": "Календарът не може да бъде зареден в момента. Моля, проверете заетостта в Airbnb.",
         "explore-more": "Разгледай повече",
         "wiki-info": "Информация от Wikipedia",
         "read-on-wiki": "Прочети в Wikipedia",
@@ -217,6 +218,7 @@ const TRANSLATIONS = {
         "calendar-res": "Reserved",
         "calendar-today": "Today",
         "calendar-loader": "Loading calendar...",
+        "calendar-error": "The calendar cannot be loaded right now. Please check availability on Airbnb.",
         "explore-more": "Explore more",
         "wiki-info": "Wikipedia Information",
         "read-on-wiki": "Read on Wikipedia",
@@ -815,43 +817,35 @@ function toggleGarageZoom() {
 }
 window.toggleGarageZoom = toggleGarageZoom;
 
-// --- Calendar Logic Update ---
+// --- Availability calendar ---
+// availability.json is refreshed hourly by .github/workflows/update-availability.yml,
+// because Airbnb's calendar feed cannot be read straight from the browser.
+const AVAILABILITY_KEY = 'garage';
+let reservedRangesCache = null;
+
 async function initAvailabilityCalendar() {
     const calendarGrid = document.getElementById('calendar-grid');
     if (!calendarGrid) return;
 
-    const icalUrl = 'https://bg.airbnb.com/calendar/ical/1210747322461877492.ics?t=9c1b50ca64cd4b7e9d08872cb9c54f00';
-    const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(icalUrl);
-
     try {
-        const response = await fetch(proxyUrl);
-        const icalData = await response.text();
-        const reservedRanges = parseIcal(icalData);
-        renderCalendar(reservedRanges);
+        if (!reservedRangesCache) {
+            const response = await fetch('availability.json?t=' + Date.now(), { cache: 'no-store' });
+            if (!response.ok) throw new Error('availability.json: ' + response.status);
+            const data = await response.json();
+            if (!Array.isArray(data[AVAILABILITY_KEY])) throw new Error('availability.json has no dates for this home');
+            reservedRangesCache = data[AVAILABILITY_KEY].map(([start, end]) => ({ start: parseIsoDate(start), end: parseIsoDate(end) }));
+        }
+        renderCalendar(reservedRangesCache);
     } catch (error) {
-        calendarGrid.innerHTML = `<div class="calendar-loader">${TRANSLATIONS[currentLang]['calendar-loader']}</div>`;
+        // Never draw an all-free calendar when the dates are unknown.
+        console.error(error);
+        calendarGrid.innerHTML = `<div class="calendar-error">${TRANSLATIONS[currentLang]['calendar-error']}</div>`;
     }
 }
 
-function parseIcal(data) {
-    const events = [];
-    const veins = data.split('BEGIN:VEVENT');
-    veins.shift();
-    veins.forEach(vein => {
-        const startMatch = vein.match(/DTSTART;VALUE=DATE:(\d{8})/);
-        const endMatch = vein.match(/DTEND;VALUE=DATE:(\d{8})/);
-        if (startMatch && endMatch) {
-            events.push({
-                start: parseIcalDate(startMatch[1]),
-                end: parseIcalDate(endMatch[1])
-            });
-        }
-    });
-    return events;
-}
-
-function parseIcalDate(str) {
-    return new Date(str.substring(0, 4), str.substring(4, 6) - 1, str.substring(6, 8));
+function parseIsoDate(str) {
+    const [year, month, day] = str.split('-').map(Number);
+    return new Date(year, month - 1, day);
 }
 
 function renderCalendar(reservedRanges) {

@@ -508,6 +508,7 @@ main > section.experience { color: var(--ivory); isolation: isolate; }
 .day.today { border-color: var(--gold-deep); background: rgba(176, 141, 87, 0.14); color: var(--gold-deep); font-weight: 600; }
 .day.empty { visibility: hidden; }
 .calendar-loader { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--muted); animation: lx-breathe 1.8s ease-in-out infinite; }
+.calendar-error { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--ink-soft); }
 @keyframes lx-breathe { 50% { opacity: 0.4; } }
 
 /* 14. House rules ---------------------------------------------------------- */
