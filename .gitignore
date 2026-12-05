@@ -2,6 +2,7 @@ node_modules/
 *.js
 !main.js
 !garage.js
+!motion.js
 *.png
 !Cantonata.png
 !dss_takeaway_bg.png

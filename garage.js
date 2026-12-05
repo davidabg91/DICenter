@@ -6,6 +6,14 @@ const TRANSLATIONS = {
     bg: {
         "title": "Къща на центъра с гараж - Плевен",
         "header-subtitle": "КЪЩА НА ЦЕНТЪРА С ГАРАЖ",
+        "menu-location": "Локация",
+        "menu-guide": "Плевен",
+        "menu-availability": "Заетост",
+        "menu-rules": "Правила",
+        "menu-host": "Домакин",
+        "menu-homes": "Домове",
+        "essentials-h2": "Всичко за вашия престой",
+        "essentials-p": "Достъп, интернет и развлечения – на едно място",
         "hero-guide-desc": "Вашият дигитален наръчник за максимално лесен и приятен престой.",
         "hero-h1": "Добре дошли",
         "hero-p": "Благодарим ви, че избрахте нашата къща с гараж! За нас е удоволствие да бъдете наши гости. Надяваме се да се чувствате комфортно и да се насладите на всеки момент от престоя си.",
@@ -138,6 +146,14 @@ const TRANSLATIONS = {
     en: {
         "title": "Center House with Garage - Pleven",
         "header-subtitle": "CENTER HOUSE WITH GARAGE",
+        "menu-location": "Location",
+        "menu-guide": "Pleven",
+        "menu-availability": "Availability",
+        "menu-rules": "House rules",
+        "menu-host": "Host",
+        "menu-homes": "Our homes",
+        "essentials-h2": "Everything for your stay",
+        "essentials-p": "Access, internet and entertainment – all in one place",
         "hero-guide-desc": "Your digital handbook for an effortless and enjoyable stay.",
         "hero-h1": "Welcome",
         "hero-p": "Thank you for choosing our house with a garage! It is a pleasure to have you as our guest. We hope you feel comfortable and enjoy your stay.",
@@ -274,7 +290,6 @@ let currentLang = 'bg';
 document.addEventListener('DOMContentLoaded', () => {
     initLanguage();
     initStarRating();
-    initScrollReveal();
     initAvailabilityCalendar();
 });
 
@@ -799,59 +814,6 @@ function toggleGarageZoom() {
     }
 }
 window.toggleGarageZoom = toggleGarageZoom;
-
-// --- Scroll Reveal (Ultra-Luxury Staggered) ---
-function initScrollReveal() {
-    const revealContainers = document.querySelectorAll('.hero-card, .grid-layout, .location-access, .discovery-grid, .dining-grid, .rules-grid, .host-card-new, .feedback-box, .calendar-card');
-    
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const container = entry.target;
-                container.classList.add('is-visible');
-                
-                // Stagger children reveal if any
-                const children = container.querySelectorAll('.card, .bento-card, .dining-card, .rules-card, .hero-text > *, .info-row, .btn');
-                children.forEach((child, index) => {
-                    setTimeout(() => {
-                        child.classList.add('is-visible');
-                    }, index * 100);
-                });
-                
-                observer.unobserve(container);
-            }
-        });
-    }, observerOptions);
-
-    revealContainers.forEach(container => {
-        container.classList.add('reveal-container');
-        observer.observe(container);
-    });
-}
-
-// Inject Enhanced Luxury Reveal Styles
-const revealStyles = document.createElement('style');
-revealStyles.textContent = `
-    .reveal-container { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal-container.is-visible { opacity: 1; transform: translateY(0); }
-    
-    .card, .bento-card, .dining-card, .rules-card, .hero-text > *, .info-row, .btn { 
-        opacity: 0; 
-        transform: translateY(20px); 
-        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); 
-    }
-    .card.is-visible, .bento-card.is-visible, .dining-card.is-visible, .rules-card.is-visible, 
-    .hero-text > *.is-visible, .info-row.is-visible, .btn.is-visible { 
-        opacity: 1; 
-        transform: translateY(0); 
-    }
-`;
-document.head.appendChild(revealStyles);
 
 // --- Calendar Logic Update ---
 async function initAvailabilityCalendar() {

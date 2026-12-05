@@ -6,10 +6,10 @@
     <title>ДИ Център - Премиум Апартамент в Плевен</title>
     <meta name="description" content="Добре дошли в апартамент ДИ Център, Плевен. Вашето място за отдих с всички модерни удобства.">
     
-    <!-- Google Fonts: Plus Jakarta Sans & Sora -->
+    <!-- Google Fonts: Cormorant Garamond & Jost -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -24,50 +24,81 @@
     <meta property="og:url" content="https://davidabg91.github.io/AIRBNB/">
     <meta property="og:type" content="website">
     
-    <link rel="stylesheet" href="style.css?v=1.5">
+    <link rel="stylesheet" href="style.css?v=2.1">
+    <script>
+      // Enables the intro and scroll animations. If motion.js never arrives, fall back to the plain page.
+      document.documentElement.classList.add('lx-js');
+      setTimeout(function () {
+        if (!document.body.classList.contains('lx-ready')) document.documentElement.classList.remove('lx-js');
+      }, 6000);
+    </script>
     <style>
       balloons { z-index: 99999 !important; }
     </style>
-    <script defer src="main.js"></script>
+    <script defer src="main.js?v=2.0"></script>
+    <script defer src="motion.js?v=2.0"></script>
 </head>
 <body class="light-theme">
-    <!-- Ambient background elements -->
-    <div class="ambient-glow g1"></div>
-    <div class="ambient-glow g2"></div>
+    <div class="lx-loader" aria-hidden="true">
+        <div class="lx-loader-inner">
+            <span class="lx-loader-mark">ДИ</span>
+            <span class="lx-loader-line"></span>
+            <span class="lx-loader-word">Център</span>
+        </div>
+    </div>
+    <div class="lx-progress" aria-hidden="true"></div>
 
     <header class="main-header">
-        <div class="container header-inner">
-            <div class="brand">
-                <h1 class="logo">ДИ<span>ЦЕНТЪР</span></h1>
-                <div class="header-badges">
-                    <div class="badge" data-i18n="premium-badge">PREMIUM STAY</div>
-                    <div class="lang-switcher">
-                        <button class="lang-btn active" onclick="toggleLang('bg')">BG</button>
-                        <button class="lang-btn" onclick="toggleLang('en')">EN</button>
-                    </div>
-                </div>
+        <div class="header-inner">
+            <a href="#home" class="logo">ДИ<span>Център</span></a>
+            <nav class="main-nav">
+                <a href="#guide" data-i18n="menu-guide">Плевен</a>
+                <a href="#availability" data-i18n="menu-availability">Заетост</a>
+                <a href="#rules" data-i18n="menu-rules">Правила</a>
+                <a href="#contact" data-i18n="menu-host">Домакин</a>
+                <a href="#homes" data-i18n="menu-homes">Домове</a>
+            </nav>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="toggleLang('bg')">BG</button>
+                <button class="lang-btn" onclick="toggleLang('en')">EN</button>
             </div>
-            <p class="header-subtitle" data-i18n="header-subtitle">Вашият елегантен дом в сърцето на Плевен</p>
         </div>
     </header>
 
     <main>
         <!-- Welcome Section -->
-        <section class="hero container" id="home">
-            <div class="hero-card">
+        <section class="hero" id="home">
+            <div class="container hero-card">
                 <div class="hero-text">
+                    <span class="hero-eyebrow" data-i18n="premium-badge">PREMIUM STAY</span>
                     <h1 data-i18n="hero-h1">Добре дошли</h1>
+                    <p class="hero-tagline" data-i18n="header-subtitle">Вашият елегантен дом в сърцето на Плевен</p>
+                    <p class="hero-lead" data-i18n="hero-p">Вашият перфектен престой в сърцето на Плевен. Лукс, уют и модерни удобства, събрани в едно незабравимо преживяване.</p>
                     <p class="hero-guide-text" data-i18n="hero-guide-desc">Вашият дигитален наръчник за максимално лесен и приятен престой.</p>
-                    <p data-i18n="hero-p">Вашият перфектен престой в сърцето на Плевен. Лукс, уют и модерни удобства, събрани в едно незабравимо преживяване.</p>
                 </div>
-                <div class="hero-image">
-                    <img src="apartment.jpg" alt="ДИ Център Интериор">
+                <div class="hero-visual">
+                    <div class="hero-image">
+                        <img src="apartment.jpg" alt="ДИ Център Интериор">
+                    </div>
+                    <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true">
+                        <defs><path id="seal-arc" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+                        <circle class="seal-bg" cx="60" cy="60" r="59"/>
+                        <g class="seal-rot"><text class="seal-ring"><textPath href="#seal-arc" textLength="276">PREMIUM STAY • PLEVEN • PREMIUM STAY • PLEVEN •</textPath></text></g>
+                        <text class="seal-mark" x="60" y="70" text-anchor="middle">ДИ</text>
+                    </svg>
                 </div>
             </div>
+            <a class="hero-scroll" href="#essentials" aria-label="Scroll down"></a>
         </section>
 
+        <div class="lx-marquee" aria-hidden="true"></div>
+
         <!-- Connectivity & Comfort -->
-        <section class="essentials container">
+        <section class="essentials container" id="essentials">
+            <div class="section-header">
+                <h2 data-i18n="essentials-h2">Всичко за вашия престой</h2>
+                <p data-i18n="essentials-p">Достъп, интернет и развлечения – на едно място</p>
+            </div>
             <div class="grid-layout">
                 <div class="card premium safe-card">
                     <div class="card-icon gold"><i data-lucide="key"></i></div>
@@ -341,7 +372,7 @@
                         <li><i data-lucide="dog"></i> <span data-i18n="rules-rule5">Разрешават се домашни любимци</span></li>
                         <li><i data-lucide="ban" class="danger"></i> <span data-i18n="rules-rule6">Без партита или празненства</span></li>
                         <li><i data-lucide="camera-off"></i> <span data-i18n="rules-rule7">Без комерсиално заснемане</span></li>
-                        <li><i data-lucide="no-smoking" class="danger"></i> <span data-i18n="rules-rule8">Пушенето забранено</span></li>
+                        <li><i data-lucide="cigarette-off" class="danger"></i> <span data-i18n="rules-rule8">Пушенето забранено</span></li>
                     </ul>
                 </div>
 
@@ -545,13 +576,16 @@
 
     <footer class="main-footer">
         <div class="container footer-inner">
-            <a href="https://davidabg91.github.io/DavidaX/" target="_blank" class="footer-credit">
-                <span data-i18n="footer-text">Created by DavidaX</span>
-            </a>
+            <div class="footer-logo">ДИ<span>Център</span></div>
+            <p class="footer-tagline" data-i18n="header-subtitle">Вашият елегантен дом в сърцето на Плевен</p>
+            <div class="footer-rule"></div>
             <div class="f-socials">
                 <a href="#"><i data-lucide="instagram"></i></a>
                 <a href="#"><i data-lucide="facebook"></i></a>
             </div>
+            <a href="https://davidabg91.github.io/DavidaX/" target="_blank" class="footer-credit">
+                <span data-i18n="footer-text">Created by DavidaX</span>
+            </a>
         </div>
     </footer>
 
