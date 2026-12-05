@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-availability
@@ -30,3 +31,7 @@ jobs:
           git add availability.json
           git commit -m "Update availability"
           git push
+          # Pushes made with the workflow token do not reliably start a Pages build, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
