@@ -3,6 +3,7 @@ node_modules/
 !main.js
 !garage.js
 !motion.js
+!xmas.js
 *.png
 !Cantonata.png
 !dss_takeaway_bg.png
@@ -27,6 +28,7 @@ node_modules/
 !himera(1).jfif
 !himera_tavern.png
 !muzei1.jpg
+!entrance.jpg
 !garage_hero.jpg
 !garage_info.jpg
 !garage_safe.png

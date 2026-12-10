@@ -113,7 +113,7 @@
     const FADE = [
         '.section-header', '.grid-layout > .card', '.location-grid > .card', '.dining-card',
         '.delivery-wrapper', '.exp-content > *', '.calendar-card', '.rules-card',
-        '.host-card-new', '.luxury-feedback-card', '.property-wrapper', '.partners-grid',
+        '.host-card-new', '.arrival-card', '.luxury-feedback-card', '.property-wrapper', '.partners-grid',
         '.footer-inner > *'
     ].join(',');
     const CURTAIN = '.bento-card, .exp-image';

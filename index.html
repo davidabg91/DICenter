@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://davidabg91.github.io/AIRBNB/">
     <meta property="og:type" content="website">
     
-    <link rel="stylesheet" href="style.css?v=2.2">
+    <link rel="stylesheet" href="style.css?v=2.4">
     <script>
       // Enables the intro and scroll animations. If motion.js never arrives, fall back to the plain page.
       document.documentElement.classList.add('lx-js');
@@ -35,8 +35,9 @@
     <style>
       balloons { z-index: 99999 !important; }
     </style>
-    <script defer src="main.js?v=2.1"></script>
-    <script defer src="motion.js?v=2.0"></script>
+    <script defer src="main.js?v=2.2"></script>
+    <script defer src="motion.js?v=2.1"></script>
+    <script defer src="xmas.js?v=1.0"></script>
 </head>
 <body class="light-theme">
     <div class="lx-loader" aria-hidden="true">
@@ -52,6 +53,7 @@
         <div class="header-inner">
             <a href="#home" class="logo">ДИ<span>Център</span></a>
             <nav class="main-nav">
+                <a href="#address" data-i18n="menu-address">Адрес</a>
                 <a href="#guide" data-i18n="menu-guide">Плевен</a>
                 <a href="#availability" data-i18n="menu-availability">Заетост</a>
                 <a href="#rules" data-i18n="menu-rules">Правила</a>
@@ -88,10 +90,39 @@
                     </svg>
                 </div>
             </div>
-            <a class="hero-scroll" href="#essentials" aria-label="Scroll down"></a>
+            <a class="hero-scroll" href="#address" aria-label="Scroll down"></a>
         </section>
 
         <div class="lx-marquee" aria-hidden="true"></div>
+
+        <!-- Address & Entrance -->
+        <section class="arrival container" id="address">
+            <div class="section-header">
+                <h2 data-i18n="arrival-h2">Как да ни намерите</h2>
+                <p data-i18n="arrival-p">Адресът и входът на сградата – за да стигнете без лутане</p>
+            </div>
+            <div class="arrival-card">
+                <figure class="arrival-photo">
+                    <div class="arrival-stage">
+                    <img src="entrance.jpg" alt="Входът на ДИ Център – ул. Бяла Черква 7, Плевен" width="1164" height="815" loading="lazy">
+                    <span class="arrival-door" aria-hidden="true"></span>
+                    <span class="arrival-pin" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+                        <span data-i18n="arrival-pin">Вход</span>
+                    </span>
+                    </div>
+                </figure>
+                <div class="arrival-info">
+                    <span class="arrival-eyebrow" data-i18n="arrival-eyebrow">Адрес</span>
+                    <h3 class="arrival-address"><span data-i18n="arrival-street">ул. Бяла Черква 7</span><small data-i18n="arrival-city">Плевен, България</small></h3>
+                    <p class="arrival-note" data-i18n="arrival-note">Входът е кафявата врата от лявата страна на сградата – отбелязана е със стрелка на снимката.</p>
+                    <p class="arrival-floor"><i data-lucide="footprints"></i> <span data-i18n="arrival-floor">Апартаментът е на <strong>2-рия етаж</strong> – влезте през тази врата и се качете по стълбите.</span></p>
+                    <a href="https://maps.app.goo.gl/pSo5JYbUmugx9oFZ7" target="_blank" rel="noopener" class="btn btn-action arrival-btn">
+                        <i data-lucide="navigation"></i> <span data-i18n="arrival-btn">Отвори в Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </section>
 
         <!-- Connectivity & Comfort -->
         <section class="essentials container" id="essentials">
